@@ -1,0 +1,45 @@
+name: sync-to-domestic
+
+# 推送到 GitHub 后自动镜像到 Gitee（或 CNB / GitCode，改 DEST 即可）。
+# 需要在仓库 Settings → Secrets and variables → Actions 里配置：
+#   DOMESTIC_USER   国内平台的用户名或组织名
+#   DOMESTIC_TOKEN  国内平台的私人令牌（Gitee：设置 → 私人令牌，勾选 projects 写权限）
+#   DOMESTIC_HOST   可选，默认 gitee.com；用 CNB 填 cnb.cool，用 GitCode 填 gitcode.com
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+concurrency:
+  group: mirror-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Push mirror
+        env:
+          D_USER: ${{ secrets.DOMESTIC_USER }}
+          D_TOKEN: ${{ secrets.DOMESTIC_TOKEN }}
+          D_HOST: ${{ secrets.DOMESTIC_HOST }}
+          REPO: ${{ github.event.repository.name }}
+        run: |
+          set -euo pipefail
+          HOST="${D_HOST:-gitee.com}"
+          REMOTE="https://${D_USER}:${D_TOKEN}@${HOST}/${D_USER}/${REPO}.git"
+          git remote add domestic "$REMOTE"
+          git push --force --prune domestic "refs/remotes/origin/*:refs/heads/*"
+          git push --force domestic --tags
+          echo "已镜像到 ${HOST}/${D_USER}/${REPO}"
+
+      - name: Verify version file
+        run: |
+          echo "本次版本：$(cat VERSION)"
