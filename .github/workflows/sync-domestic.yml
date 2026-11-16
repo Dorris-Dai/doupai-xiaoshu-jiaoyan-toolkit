@@ -37,7 +37,8 @@ jobs:
           REMOTE="https://${D_USER}:${D_TOKEN}@${HOST}/${D_USER}/${REPO}.git"
           git remote add domestic "$REMOTE"
           git push --force --prune domestic "refs/remotes/origin/*:refs/heads/*"
-          git push --force domestic --tags
+          # tag 已在目标平台存在时 Gitee 会拒绝更新（reference already exists），此处幂等跳过
+          git push --force domestic --tags || echo "提示：部分 tag 已存在且未变更，跳过"
           echo "已镜像到 ${HOST}/${D_USER}/${REPO}"
 
       - name: Verify version file
