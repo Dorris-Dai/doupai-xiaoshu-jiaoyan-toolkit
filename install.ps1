@@ -14,7 +14,8 @@ New-Item -ItemType Directory -Force -Path $dest | Out-Null
 Copy-Item "$src\SKILL.md" $dest
 Copy-Item "$src\references" $dest -Recurse
 Copy-Item "$src\scripts" $dest -Recurse
-foreach ($f in @("VERSION","README.md","CHANGELOG.md","NOTICE.md")) {
+Copy-Item "$src\assets" $dest -Recurse
+foreach ($f in @("VERSION","README.md","CHANGELOG.md","NOTICE.md","MANIFEST.sha256")) {
   $p = Join-Path $src $f
   if (Test-Path $p) { Copy-Item $p $dest }
 }

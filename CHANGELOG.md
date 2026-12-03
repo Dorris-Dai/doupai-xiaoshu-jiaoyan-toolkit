@@ -2,6 +2,35 @@
 
 口径以 `SKILL.md` 为唯一准。每次改动请在这里记一行：改了什么、影响哪些产物。
 
+## 2.1.0（2026-12-03）
+
+交付规范落地 + 课件生产线成型。以 11–13 个讲次包实测为准，把"能出"升级为"出得齐、出得一致、可批量"。
+
+**新增 · 交付硬规**
+- `references/delivery-spec.md`：八件套清单、命名唯一写法（`第NN讲<课题>·<件名>（口径）`）、全册唯一题号（例号-练序）、课时三个数、图形题配图下限、单文件课件、目录洁净、录入版五段式、教案十二模块、跨件六处对齐、出包 12 项自检。
+- `SKILL.md` 新增「零、交付硬规」，动笔前必读；任一条不合即不入库。
+
+**新增 · 教学设计**
+- `references/innovation-playbook.md`：14 种进阶写法（冲突开场、设数三步、闭环打包、反例守边界、代价对比、先猜后证、三支应答、压缩预案、模式适配自评、一句目标、目标口径、底线板书、课内外分置、三谜案），附模块取用表。
+
+**新增 · 互动课件与 PPTX 生产线**
+- `references/deck-spec.md`：HTML 课件字段规范（cover／story／teach／example／think／table／qa／task／source／section 等页型）。
+- `references/deck-themes.md` + `assets/deck-themes.html`：五套浅底深字主题（纸墨／灰蓝／米黄／薄荷／高对比白），只换颜色不换版式。
+- `assets/animation-engine.html`：离线单文件动画引擎；`references/animation-spec.md`：参数规范（相遇／追及／上下山等情形）。
+- `references/full-course-template.json`：120 分钟全课程课件页序模板。
+- `SKILL.md` 新增 8.10–8.14：大字版 16:9 五级字号、借用源课件趣味资产、动态演示接进 PPT、13 讲批量出课件、全课程页序与页数预算。
+
+**新增 · 脚本**
+- `scripts/deck_build.py`：把 HTML 课件复刻成 16:9 可编辑 pptx。
+- `scripts/ppt_check.py`：pptx 自检（页数／字号／文字可选中／版式）。
+- `scripts/link_ppt.py`：给指定页加「▶ 动画演示」按钮并超链接到同目录 HTML。
+- `scripts/build_anim.py`：题目参数烧进动画引擎，产出可离线双击的单文件 HTML。
+- `scripts/pack_audit.py`：讲次材料包批量机检（math-lesson-review 配套）。
+
+**修正**
+- `install.sh` / `install.ps1` 原先不复制 `assets/`，导致课件主题与动画引擎装不上；现已一并复制，并附 `MANIFEST.sha256`。
+- README 口径统一为八件套，补齐新依赖 `python-pptx` 与目录说明。
+
 ## 2.0.0（2026-11-16）
 
 首版可分发版本。相对此前工作坊口径，收进了四轮实战里定下来的东西：

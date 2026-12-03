@@ -31,8 +31,9 @@ if [ -d "$DEST" ]; then
 fi
 
 mkdir -p "$DEST"
-cp -R "$SRC/SKILL.md" "$SRC/references" "$SRC/scripts" "$DEST/"
+cp -R "$SRC/SKILL.md" "$SRC/references" "$SRC/scripts" "$SRC/assets" "$DEST/"
 cp "$SRC/VERSION" "$SRC/README.md" "$SRC/CHANGELOG.md" "$SRC/NOTICE.md" "$DEST/" 2>/dev/null || true
+cp "$SRC/MANIFEST.sha256" "$DEST/" 2>/dev/null || true
 
 echo "安装完成：$DEST"
 echo "校验：$(ls "$DEST" | tr '\n' ' ')"

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>课件背景五套 · 选样</title>
+<style>
+:root{
+  --bg:#F5F3EC; --card:#FFFFFF; --ink:#1A2A24; --ink2:#54635C;
+  --line:#D9D5C7; --accent:#1F5C4B; --gold:#8E6120;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#EDEAE2;font-family:"PingFang SC","Heiti SC",sans-serif;color:#1A2A24;
+  padding:26px 30px 40px;}
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap}
+.bar h1{font-size:17px;font-weight:600;letter-spacing:.5px;margin-right:14px}
+.btn{border:1px solid #C9C4B6;background:#fff;color:#333;border-radius:6px;
+  padding:6px 14px;font-size:13.5px;cursor:pointer;transition:.15s}
+.btn:hover{border-color:#8C8778}
+.btn.on{background:#1F5C4B;border-color:#1F5C4B;color:#fff}
+.note{font-size:12.5px;color:#6E6A5E;margin-bottom:18px}
+.stage{width:min(1120px,100%);aspect-ratio:16/9;background:var(--bg);color:var(--ink);
+  border-radius:8px;padding:44px 54px 40px;position:relative;display:flex;flex-direction:column;
+  box-shadow:0 2px 10px rgba(0,0,0,.08);}
+.top{display:flex;justify-content:space-between;align-items:baseline;
+  border-bottom:1px solid var(--line);padding-bottom:10px;}
+.top .code{font-size:13px;color:var(--ink2);letter-spacing:1px}
+.top .name{font-size:13px;color:var(--ink2)}
+.tag{display:inline-block;font-size:12.5px;color:var(--accent);
+  border:1px solid var(--accent);border-radius:3px;padding:1px 7px;margin-right:8px}
+h2.t{font-size:clamp(26px,3.2vw,40px);font-weight:600;margin-top:22px;color:var(--ink)}
+h2.t span{color:var(--accent)}
+.q{font-size:clamp(17px,1.9vw,23px);line-height:1.75;margin-top:16px;color:var(--ink);max-width:92%}
+.q b{color:var(--accent);font-weight:600}
+.bars{display:flex;gap:30px;align-items:flex-end;margin-top:26px;height:132px}
+.barcol{display:flex;flex-direction:column;align-items:center;gap:6px}
+.barcol i{display:block;width:110px;background:var(--accent);opacity:.18;height:88px;border-radius:2px}
+.barcol i.hi{opacity:.5;height:118px}
+.barcol em{font-style:normal;font-size:13px;color:var(--ink2)}
+.brk{align-self:center;font-size:14px;color:var(--gold);border-left:2px solid var(--gold);
+  padding-left:10px;margin-bottom:18px}
+.ask{font-size:14px;color:var(--ink2);margin-top:18px}
+.foot{margin-top:auto;display:flex;align-items:center;gap:10px;
+  border-top:1px solid var(--line);padding-top:12px;font-size:12.5px;color:var(--ink2)}
+.foot .k{border:1px solid var(--line);background:var(--card);border-radius:3px;padding:2px 8px;color:var(--ink)}
+.ans{margin-left:auto;background:var(--accent);color:#fff;border:0;border-radius:4px;
+  padding:6px 14px;font-size:13px;cursor:pointer}
+.reveal{position:absolute;right:54px;bottom:96px;background:var(--card);border:1px solid var(--accent);
+  color:var(--ink);padding:10px 16px;border-radius:6px;font-size:15px;display:none}
+.reveal.on{display:block}
+.thumbs{display:flex;gap:16px;margin-top:22px;flex-wrap:wrap}
+.th{width:250px;aspect-ratio:16/9;background:var(--bg);border:1px solid #D6D1C2;border-radius:6px;
+  padding:16px 18px;color:var(--ink);font-size:12px;display:flex;flex-direction:column;gap:6px}
+.th b{font-size:15px;color:var(--ink)}
+.th .ln{height:1px;background:var(--line);margin:2px 0}
+.th .g{color:var(--ink2)}
+.th .big{font-size:20px;color:var(--accent);font-weight:600;margin-top:auto}
+.cap{font-size:12px;color:#6E6A5E;margin:-4px 0 10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;margin-top:4px}
+.grid2 .c{background:var(--card);border:1px solid var(--line);padding:4px 6px;border-radius:2px}
+</style>
+</head>
+<body>
+<div class="bar">
+  <h1>课件背景 · 五选一</h1>
+  <button class="btn on" data-th="a">A 纸墨</button>
+  <button class="btn" data-th="b">B 灰蓝</button>
+  <button class="btn" data-th="c">C 米黄</button>
+  <button class="btn" data-th="d">D 薄荷</button>
+  <button class="btn" data-th="e">E 高对比白</button>
+</div>
+<p class="note">点按钮切换（也可按 T 键循环）。五套只换颜色，版式与字号一律不动；下面大图是「例题独立页」的固定结构。</p>
+
+<div class="stage">
+  <div class="top">
+    <span class="code">5A1</span>
+    <span class="name">第三讲 · 和差与倍数的关系</span>
+  </div>
+  <h2 class="t">例 3｜<span>给完一样多，差是多少</span></h2>
+  <p class="q">小明给小红 <b>8 元</b> 后，两人的钱数一样多。<br>原来小明比小红多多少元？</p>
+    <div class="bars">
+    <div class="barcol"><i></i><em>小红</em></div>
+    <div class="barcol"><i class="hi"></i><em>小明（给之前）</em></div>
+    <span class="brk">差 ＝ 2 个 8 元</span>
+  </div>
+  <p class="ask">如果他俩原来一样多，给完还会一样吗？</p>
+  <div class="reveal" id="rv">16 元 —— 给出 8 元，两人之间的差就少了 2 个 8 元。</div>
+  <div class="foot">
+    <span class="k">条件</span><span class="k">问什么</span><span class="k">这一步在做什么</span>
+    <button class="ans" onclick="document.getElementById('rv').classList.toggle('on')">看答案</button>
+  </div>
+</div>
+
+<div class="thumbs">
+  <div class="th">
+    <span class="g">5A1</span>
+    <b>和差与倍数的关系</b>
+    <div class="ln"></div>
+    <div class="g">知识 · 能力 · 素养</div>
+    <div class="big">从"给"到"差"</div>
+  </div>
+  <div class="th">
+    <b>三类条件对照</b>
+    <div class="grid2">
+      <div class="c">给完一样多</div><div class="c">差少 2 份</div>
+      <div class="c">给完还多</div><div class="c">差少 1 份</div>
+      <div class="c">给完反少</div><div class="c">差变 3 份</div>
+    </div>
+  </div>
+  <div class="th">
+    <div class="g">收口</div>
+    <b>看的是差，不是钱</b>
+    <div class="ln"></div>
+    <div class="g">给出去，两边一起变</div>
+  </div>
+</div>
+<p class="cap">封面 / 表格 / 收口三页在五套主题下的观感，用来判断投屏可读性。</p>
+
+<script>
+const T={
+ a:{bg:"#F5F3EC",card:"#FFFFFF",ink:"#1A2A24",ink2:"#54635C",line:"#D9D5C7",accent:"#1F5C4B",gold:"#8E6120"},
+ b:{bg:"#F2F4F7",card:"#FFFFFF",ink:"#16232E",ink2:"#5A6B7A",line:"#D5DEE6",accent:"#2A5C8A",gold:"#B4762A"},
+ c:{bg:"#FBF3E4",card:"#FFFDF7",ink:"#2A211A",ink2:"#6B5B49",line:"#E3D2B8",accent:"#8A4B2A",gold:"#3F6B4E"},
+ d:{bg:"#EEF5F2",card:"#FFFFFF",ink:"#16302A",ink2:"#4E6B62",line:"#CFE0D8",accent:"#2E6F5E",gold:"#C2762F"},
+ e:{bg:"#FFFFFF",card:"#FFFFFF",ink:"#101B2B",ink2:"#48566B",line:"#D8DFE8",accent:"#1B3A6B",gold:"#A6631F"}
+};
+const order=["a","b","c","d","e"];
+function set(k){
+  const t=T[k];
+  for(const p in t) document.documentElement.style.setProperty("--"+p,t[p]);
+  document.querySelectorAll(".btn").forEach(b=>b.classList.toggle("on",b.dataset.th===k));
+}
+document.querySelectorAll(".btn").forEach(b=>b.onclick=()=>set(b.dataset.th));
+const init=(new URLSearchParams(location.search).get("theme")||"a").toLowerCase();
+set(T[init]?init:"a"); i=order.indexOf(init);
+let k=0;
+addEventListener("keydown",e=>{ if(e.key==="t"||e.key==="T"){ k=(k+1)%5; set(order[k]); }});
+</script>
+</body>
+</html>
